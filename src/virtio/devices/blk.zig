@@ -388,8 +388,8 @@ pub const Blk = struct {
 
         const queue = &self.queues[REQUEST_Q1];
 
+        var cqes: [posix.IOV_MAX]linux.io_uring_cqe = undefined;
         while (true) {
-            var cqes: [posix.IOV_MAX]linux.io_uring_cqe = undefined;
             const len = try self.ring.copy_cqes(&cqes, 0);
             if (len == 0) break;
 
